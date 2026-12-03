@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="INFINITY HUB — One Platform. Endless Possibilities.">
+  <title>INFINITY HUB | Explore Everything</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #080d19;
+      color: #f4f7ff;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(8,13,25,.94);
+      border-bottom: 1px solid #202b40;
+      backdrop-filter: blur(12px);
+    }
+    nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 1px; }
+    .logo span { color: #36cfff; }
+    .navlinks { display: flex; gap: 25px; color: #c0cbe0; }
+    .navlinks a:hover { color: #36cfff; }
+    .menu { display: none; background: none; color: white; border: 0; font-size: 1.6rem; }
+    .hero { padding: 95px 0 75px; text-align: center; }
+    .eyebrow { color: #36cfff; font-weight: bold; letter-spacing: 3px; font-size: .8rem; }
+    h1 {
+      font-size: clamp(2.6rem, 8vw, 5.5rem);
+      line-height: 1.08; margin: 18px 0;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #36cfff, #8b7cff);
+      -webkit-background-clip: text; color: transparent;
+    }
+    .hero p { max-width: 650px; margin: 0 auto 28px; color: #aebbd1; font-size: 1.08rem; }
+    .button {
+      display: inline-block; border: 0; border-radius: 9px;
+      background: #26bce9; color: #06111e; padding: 13px 22px;
+      font-weight: bold; cursor: pointer;
+    }
+    .button:hover { background: #75dcff; transform: translateY(-2px); }
+    .secondary { background: transparent; color: #dceaff; border: 1px solid #43516b; margin-left: 8px; }
+    section { padding: 55px 0; }
+    .section-title { font-size: 2rem; margin-bottom: 8px; }
+    .section-subtitle { color: #9eacc4; margin-bottom: 25px; }
+    .search {
+      width: 100%; max-width: 520px; padding: 14px 16px;
+      border: 1px solid #34445e; border-radius: 10px;
+      background: #101a2b; color: white; margin: 8px 0 28px;
+      outline: none;
+    }
+    .search:focus, textarea:focus { border-color: #36cfff; }
+    .grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .card {
+      background: #101a2b; border: 1px solid #24334b;
+      border-radius: 15px; padding: 23px; transition: .2s;
+    }
+    .card:hover { transform: translateY(-5px); border-color: #36cfff; }
+    .symbol { font-size: 2rem; margin-bottom: 12px; }
+    .card h3 { margin-bottom: 8px; }
+    .card p { color: #aab8ce; font-size: .94rem; min-height: 50px; }
+    .status { display: inline-block; margin-top: 16px; font-size: .78rem; color: #36cfff; }
+    .available { color: #6de5a5; }
+    .toolbox {
+      background: #101a2b; border: 1px solid #24334b;
+      border-radius: 15px; padding: 25px; max-width: 760px;
+    }
+    textarea {
+      width: 100%; min-height: 150px; resize: vertical;
+      background: #080f1d; color: white; border: 1px solid #34445e;
+      border-radius: 9px; padding: 14px; outline: none; margin: 12px 0;
+    }
+    .stats { display: flex; flex-wrap: wrap; gap: 22px; color: #b9c8df; margin: 12px 0 18px; }
+    .stats strong { color: #36cfff; }
+    .about {
+      background: #0e1728; border: 1px solid #24334b;
+      padding: 28px; border-radius: 15px; color: #b5c3d8;
+    }
+    footer { border-top: 1px solid #202b40; padding: 28px 0; text-align: center; color: #8291aa; }
+    .empty { color: #aab8ce; padding: 20px 0; display: none; }
+    @media(max-width: 760px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .navlinks {
+        display: none; position: absolute; top: 72px; left: 0; right: 0;
+        padding: 20px 5%; background: #0b1424; flex-direction: column;
+      }
+      .navlinks.open { display: flex; }
+      .menu { display: block; }
+    }
+    @media(max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 70px 0 45px; }
+      .secondary { margin: 10px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#">INFINITY<span> HUB</span></a>
+      <button class="menu" id="menu" aria-label="Open menu">☰</button>
+      <div class="navlinks" id="navlinks">
+        <a href="#explore">Explore</a>
+        <a href="#tools">Free tools</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="eyebrow">WELCOME TO THE FUTURE</div>
+      <h1>One Platform.<br><span>Endless Possibilities.</span></h1>
+      <p>Discover AI, learning resources, creative tools, challenges and useful services — all in one place.</p>
+      <a class="button" href="#explore">Explore INFINITY HUB</a>
+      <a class="button secondary" href="#tools">Try free tools</a>
+    </section>
+
+    <section class="container" id="explore">
+      <h2 class="section-title">Explore the Hub</h2>
+      <p class="section-subtitle">A world of possibilities, connected in one platform.</p>
+      <input class="search" id="search" type="search" placeholder="Search features..." aria-label="Search features">
+      <div class="grid" id="modules">
+        <article class="card" data-search="ai assistant chatbot answers">
+          <div class="symbol">✦</div>
+          <h3>INFINITY AI</h3>
+          <p>Your future AI assistant for ideas, questions and everyday help.</p>
+          <span class="status">Coming soon</span>
+        </article>
+        <article class="card" data-search="learn education study courses">
+          <div class="symbol">📚</div>
+          <h3>INFINITY Learn</h3>
+          <p>Learning resources, study support and educational experiences.</p>
+          <span class="status">Coming soon</span>
+        </article>
+        <article class="card" data-search="studio creator design images">
+          <div class="symbol">🎨</div>
+          <h3>INFINITY Studio</h3>
+          <p>A creative space for content, designs and new ideas.</p>
+          <span class="status">Coming soon</span>
+        </article>
+        <article class="card" data-search="challenge games community">
+          <div class="symbol">🏆</div>
+          <h3>INFINITY Challenge</h3>
+          <p>Fun challenges and activities to share with a community.</p>
+          <span class="status">Coming soon</span>
+        </article>
+        <article class="card" data-search="market marketplace shop products">
+          <div class="symbol">🛍️</div>
+          <h3>INFINITY Market</h3>
+          <p>A future marketplace to discover products and services.</p>
+          <span class="status">Coming soon</span>
+        </article>
+        <article class="card" data-search="tools utilities text counter">
+          <div class="symbol">⚙️</div>
+          <h3>INFINITY Tools</h3>
+          <p>Simple, useful tools to help with everyday tasks.</p>
+          <a class="status available" href="#tools">Available now →</a>
+        </article>
+      </div>
+      <p class="empty" id="empty">No matching features found. Try another search.</p>
+    </section>
+
+    <section class="container" id="tools">
+      <h2 class="section-title">Free Text Tool</h2>
+      <p class="section-subtitle">Count words and characters in your text.</p>
+      <div class="toolbox">
+        <h3>Text Counter</h3>
+        <textarea id="textInput" placeholder="Type or paste your text here..."></textarea>
+        <div class="stats">
+          <span>Words: <strong id="words">0</strong></span>
+          <span>Characters: <strong id="chars">0</strong></span>
+          <span>Reading time: <strong id="reading">0 min</strong></span>
+        </div>
+        <button class="button" id="clear">Clear text</button>
+      </div>
+    </section>
+
+    <section class="container" id="about">
+      <h2 class="section-title">About INFINITY HUB</h2>
+      <div class="about">
+        INFINITY HUB is being built as an all-in-one digital platform.
+        Our goal is to bring useful technology, learning, creativity and
+        everyday tools together in one easy-to-use experience.
+        We are starting small and will keep adding features as the platform grows.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> INFINITY HUB. One Platform. Endless Possibilities.
+    </div>
+  </footer>
+
+  <script>
+    const search = document.getElementById("search");
+    const cards = [...document.querySelectorAll(".card")];
+    const empty = document.getElementById("empty");
+
+    search.addEventListener("input", () => {
+      const term = search.value.toLowerCase().trim();
+      let visible = 0;
+      cards.forEach(card => {
+        const match = (card.innerText + " " + card.dataset.search).toLowerCase().includes(term);
+        card.style.display = match ? "" : "none";
+        if (match) visible++;
+      });
+      empty.style.display = visible ? "none" : "block";
+    });
+
+    const textInput = document.getElementById("textInput");
+    function updateCount() {
+      const value = textInput.value;
+      const trimmed = value.trim();
+      const count = trimmed ? trimmed.split(/\s+/).length : 0;
+      document.getElementById("words").textContent = count;
+      document.getElementById("chars").textContent = value.length;
+      document.getElementById("reading").textContent =
+        count ? Math.max(1, Math.ceil(count / 200)) + " min" : "0 min";
+    }
+    textInput.addEventListener("input", updateCount);
+    document.getElementById("clear").addEventListener("click", () => {
+      textInput.value = "";
+      updateCount();
+    });
+
+    document.getElementById("menu").addEventListener("click", () => {
+      document.getElementById("navlinks").classList.toggle("open");
+    });
+    document.querySelectorAll(".navlinks a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("navlinks").classList.remove("open");
+      });
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
